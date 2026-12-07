@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trend Zone Collection – Shoes & Sneakers in Meerut</title>
+<meta name="description" content="Trend Zone Collection, Meerut – sneakers, running shoes, sandals and kids shoes at the best prices. Stores in Kharkhauda and Shastri Nagar. Order on WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%23e0262b'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>T</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <section class="hero">
+    <div class="wrap heroGrid">
+      <div>
+        <span class="tag"><i></i>Now open: 2nd branch in Shastri Nagar</span>
+        <h1>Step into style.<br><span>Best prices</span> in Meerut.</h1>
+        <p>Sneakers, runners, sandals and kids' shoes — fresh arrivals every week. Shop online, order on WhatsApp, or try in store at Kharkhauda &amp; Shastri Nagar.</p>
+        <div class="heroCta">
+          <a href="shop.html" class="btn red">Shop all shoes →</a>
+          <a href="#stores" class="btn line">Find a store</a>
+        </div>
+        <div class="stats">
+          <div><b>4.6K+</b><span>Instagram family</span></div>
+          <div><b>2</b><span>Stores in Meerut</span></div>
+          <div><b id="statProducts">10</b><span>Styles online</span></div>
+        </div>
+      </div>
+      <a class="heroArt" id="heroArt" href="product.html?id=black-runner">
+        <div class="stage bg0"><div class="shoe" id="heroShoe"></div></div>
+        <div class="heroBadge">Fresh arrivals<b>from ₹449</b></div>
+        <span class="heroPick btn white sm">Bestseller · ₹1,499 →</span>
+      </a>
+    </div>
+    <div class="wrap perksRow">
+      <div class="perkBox"><div class="ic">✅</div><div><b>Quality checked</b><span>Every pair inspected</span></div></div>
+      <div class="perkBox"><div class="ic">🚚</div><div><b>Home delivery</b><span>Meerut 1–2 days · all India</span></div></div>
+      <div class="perkBox"><div class="ic">💬</div><div><b>Order on WhatsApp</b><span>Quick confirmation</span></div></div>
+      <div class="perkBox"><div class="ic">🔁</div><div><b>7-day exchange</b><span>At either store</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec wrap">
+    <div class="secHead"><div><h2>Shop by category</h2><p>Something for everyone in the family.</p></div><a class="link" href="shop.html">View all</a></div>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section class="sec wrap">
+    <div class="secHead"><div><h2>Bestsellers</h2><p>What Meerut is wearing right now.</p></div>
+      <div class="railNav"><button data-rail="best" data-dir="-1" aria-label="Scroll left">←</button><button data-rail="best" data-dir="1" aria-label="Scroll right">→</button></div></div>
+    <div class="rail" id="best"></div>
+  </section>
+
+  <section class="sec reelsSec" id="reels">
+    <div class="wrap">
+      <div class="secHead"><div><span class="eyebrow"><span class="live"></span><span id="reelFresh">Latest reels</span></span><h2 style="margin-top:6px">Watch before you buy</h2><p>Real shoes, real stores — straight from our Instagram.</p></div>
+        <div style="display:flex;gap:10px;align-items:center"><a class="btn line sm" id="reelFollow" target="_blank" rel="noopener">Follow for new reels</a>
+        <div class="railNav"><button data-rail="reelRail" data-dir="-1" aria-label="Scroll left">←</button><button data-rail="reelRail" data-dir="1" aria-label="Scroll right">→</button></div></div></div>
+    </div>
+    <div class="reelRail" id="reelRail"></div>
+  </section>
+
+  <section class="sec wrap" id="offers">
+    <div class="banner">
+      <div>
+        <span class="eyebrow" style="color:var(--gold)">Grand opening</span>
+        <h2>Opening offer at <span>Shastri Nagar</span></h2>
+        <p>Big discounts on sneakers and sandals. Mention "WEBSITE" on WhatsApp or show this page at the counter.</p>
+        <a class="btn red" href="shop.html?cat=sale">Shop the sale →</a>
+      </div>
+      <div class="big">40%<small>OFF up to</small></div>
+    </div>
+  </section>
+
+  <section class="sec wrap">
+    <div class="secHead"><div><h2>New arrivals</h2><p>Just landed in both stores.</p></div><a class="link" href="shop.html?sort=new">See all new</a></div>
+    <div class="grid" id="newGrid"></div>
+  </section>
+
+  <section class="sec wrap" id="about">
+    <div class="about">
+      <div class="about3d" aria-hidden="true">
+        <div class="scene">
+          <div class="floatShoe" id="aboutShoe"></div>
+          <div class="box"><div class="f front">TREND Z</div><div class="f back">TREND Z</div><div class="f right">MEERUT</div><div class="f left">SINCE DAY 1</div><div class="f top"></div><div class="f bottom"></div></div>
+          <div class="floor"></div>
+        </div>
+      </div>
+      <div class="aboutText">
+        <span class="eyebrow">About us</span> <span class="sample" id="draftTag" hidden>Draft story — replace with your own</span>
+        <h2 id="aboutTitle"></h2>
+        <div id="aboutStory"></div>
+        <div class="miles" id="miles"></div>
+      </div>
+    </div>
+    <div class="team" id="team"></div>
+  </section>
+
+  <section class="sec wrap" id="recentSec" hidden>
+    <div class="secHead"><div><h2>Recently viewed</h2></div></div>
+    <div class="rail" id="recent"></div>
+  </section>
+
+  <section class="sec wrap" id="stores">
+    <div class="secHead"><div><h2>Visit &amp; try in store</h2><p>Check what's in stock online, then reserve and try before you pay.</p></div></div>
+    <div class="storeGrid" id="storeGrid"></div>
+  </section>
+
+  <section class="sec wrap" id="insta">
+    <div class="igCard">
+      <div class="igTop">
+        <a class="igAvatar" target="_blank" rel="noopener" data-ig><span>T</span></a>
+        <div class="igInfo">
+          <div class="igRow"><b class="igHandle" id="igHandle"></b><a class="btn ig sm" target="_blank" rel="noopener" data-ig>Follow</a><a class="btn line sm" href="#" id="igMsg" target="_blank" rel="noopener">Message</a></div>
+          <div class="igStats"><span><b id="igReels"></b> reels shown here</span><span><b id="igFollowers"></b> followers</span><span><b>2</b> stores</span></div>
+          <div class="igBio"><b id="igName"></b><div id="igBio"></div><a data-ig target="_blank" rel="noopener" id="igLink"></a></div>
+        </div>
+      </div>
+      <div class="igHl" id="igHl"></div>
+      <div class="igGrid" id="igGrid"></div>
+      <a class="igMore" data-ig target="_blank" rel="noopener">View full profile on Instagram →</a>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/shoes.js"></script>
+<script src="assets/js/common.js"></script>
+<script>
+renderChrome('home');
+$('#heroShoe').innerHTML = shoe(byId('black-runner'), 0);
+$('#statProducts').textContent = PRODUCTS.length;
+
+// categories – first product of each category as the picture
+$('#cats').innerHTML = CATEGORIES.map((c,i)=>{
+  const p = PRODUCTS.find(x=>x.cat===c.k);
+  return `<a class="cat" href="shop.html?cat=${c.k}"><div class="stage ${BGS[i%4]}"><div class="shoe">${shoe(p,0)}</div></div>
+    <div class="lbl"><div><b>${c.name}</b><small>${c.blurb}</small></div><span>→</span></div></a>`;
+}).join('');
+
+$('#best').innerHTML = PRODUCTS.filter(p=>p.tag==='Bestseller'||p.tag==='Sale').map(productCard).join('');
+$('#newGrid').innerHTML = PRODUCTS.filter(p=>p.tag==='New').slice(0,4).map(productCard).join('');
+
+const rec = Recent.list();
+if(rec.length){ $('#recentSec').hidden=false; $('#recent').innerHTML = rec.map(id=>productCard(byId(id))).join(''); }
+
+$('#storeGrid').innerHTML = STORES.map(s=>{
+  const inStock = PRODUCTS.filter(p=>p.colors.some((c,ci)=>p.sizes.some(z=>stockOf(p.id,ci,z,s.k)>0))).length;
+  return `<div class="storeCard">
+    <span class="eyebrow">${s.k==='sn'?'New · 2nd branch':'Main store'}</span>
+    <h3>${s.name.replace(' store','')}</h3>
+    <ul><li>📍 ${s.addr}</li><li>🕙 ${s.hours} <span style="font-size:11px">(demo timings)</span></li><li>📞 ${SITE.phone}</li><li>👟 ${inStock} styles in stock now</li></ul>
+    <div class="acts"><a class="btn dark sm" href="shop.html?store=${s.k}">See what's in stock</a><a class="btn line sm" href="${s.map}" target="_blank" rel="noopener">Directions</a><a class="btn line sm" href="tel:${SITE.phone.replace(/\s/g,'')}">Call</a></div>
+  </div>`;
+}).join('');
+
+/* ---------- reels ---------- */
+const daysAgo = d => Math.floor((Date.now() - new Date(d+'T12:00:00')) / 864e5);
+const ago = d => { const n = daysAgo(d); return n<=0?'Today':n===1?'Yesterday':n<7?`${n} days ago`:new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'}); };
+const reelUrl = r => `https://www.instagram.com/reel/${r.code}/`;
+const newest = REELS[0];
+$('#reelFresh').textContent = daysAgo(newest.date) < 7 ? `New reel · ${ago(newest.date).toLowerCase()}` : 'Latest reels';
+$('#reelFollow').href = SITE.instagram;
+$('#reelRail').innerHTML = REELS.map((r,i)=>{ const p = r.product && byId(r.product);
+  return `<article class="reel" data-i="${i}">
+    <div class="reelMedia">
+      ${r.video ? `<video muted loop playsinline preload="metadata" ${r.poster?`poster="${r.poster}"`:''} src="${r.video}"></video><button class="sound" aria-label="Sound on/off">🔇</button>`
+               : `<div class="reelPoster stage ${p?bgFor(p):'bg3'}">${p?`<div class="shoe">${shoe(p,0)}</div>`:'<div class="reelLogo">T</div>'}<span class="loading">Loading reel…</span></div>`}
+      ${daysAgo(r.date)<7?'<span class="pill red newTag">NEW</span>':''}
+    </div>
+    <div class="reelMeta">
+      <small>${ago(r.date)} · @${r.account||INSTA.handle}</small>
+      <b>${esc(r.caption)}</b>
+      <div class="reelActs">${p?`<a class="btn dark sm" href="${productUrl(p)}">Shop this · ${inr(p.price)}</a>`:`<a class="btn dark sm" href="#stores">Visit store</a>`}<a class="btn line sm" href="${reelUrl(r)}" target="_blank" rel="noopener">Instagram ↗</a></div>
+    </div>
+  </article>`; }).join('');
+
+// load / play reels only when they scroll into view
+if('IntersectionObserver' in window){
+  const io = new IntersectionObserver(entries=>entries.forEach(en=>{
+    const card = en.target, r = REELS[+card.dataset.i], v = card.querySelector('video');
+    if(v){ en.isIntersecting && en.intersectionRatio>.55 ? v.play().catch(()=>{}) : v.pause(); return; }
+    if(en.isIntersecting && !card.dataset.loaded){
+      card.dataset.loaded = 1;
+      const f = document.createElement('iframe');
+      f.src = `${reelUrl(r)}embed/`; f.loading='lazy'; f.allow='autoplay; encrypted-media; picture-in-picture'; f.title = r.caption; f.setAttribute('scrolling','no');
+      f.onload = ()=> card.classList.add('ready');
+      card.querySelector('.reelMedia').appendChild(f);
+    }
+  }), {threshold:[0,.55,.9], rootMargin:'0px 120px 0px 120px'});
+  $$('.reel').forEach(c=>io.observe(c));
+}
+document.addEventListener('click', e=>{ const b=e.target.closest('.sound'); if(!b) return; const v=b.parentElement.querySelector('video'); v.muted=!v.muted; b.textContent=v.muted?'🔇':'🔊'; });
+
+/* ---------- about ---------- */
+$('#aboutShoe').innerHTML = shoe(byId('black-runner'),3);
+$('#draftTag').hidden = !ABOUT.draft;
+$('#aboutTitle').textContent = ABOUT.title;
+$('#aboutStory').innerHTML = ABOUT.story.map(t=>`<p>${esc(t)}</p>`).join('');
+$('#miles').innerHTML = ABOUT.milestones.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+$('#team').innerHTML = ABOUT.team.map((m,i)=>`<div class="member">
+  <div class="mPhoto"><img src="${m.photo}" alt="${esc(m.name)}" onerror="this.remove()"><span>${esc(m.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())}</span></div>
+  <div><b>${esc(m.name)}</b><small>${esc(m.role)}</small><p>${esc(m.quote)}</p></div></div>`).join('');
+
+/* ---------- instagram profile ---------- */
+$$('[data-ig]').forEach(a=>a.href = SITE.instagram);
+$('#igHandle').textContent = INSTA.handle;
+$('#igFollowers').textContent = INSTA.followers;
+$('#igReels').textContent = REELS.length;
+$('#igName').textContent = INSTA.name;
+$('#igBio').innerHTML = INSTA.bio.map(l=>`<div>${esc(l)}</div>`).join('');
+$('#igLink').textContent = 'instagram.com/' + INSTA.handle;
+$('#igMsg').href = `https://ig.me/m/${INSTA.handle}`;
+$('#igHl').innerHTML = INSTA.highlights.map((h,i)=>`<a class="hlItem" href="${SITE.instagram}" target="_blank" rel="noopener"><span class="hlRing"><span class="hlIn ${BGS[i%4]}">${shoe(PRODUCTS[(i*3)%PRODUCTS.length],0)}</span></span><small>${esc(h)}</small></a>`).join('');
+$('#igGrid').innerHTML = REELS.slice(0,6).map(r=>{ const p=r.product&&byId(r.product);
+  return `<a class="igTile" href="${reelUrl(r)}" target="_blank" rel="noopener"><div class="stage ${p?bgFor(p):'bg3'}">${p?`<div class="shoe">${shoe(p,0)}</div>`:'<div class="reelLogo">T</div>'}</div><span class="igPlay">▶</span><span class="igCap">${esc(r.caption)}</span></a>`; }).join('');
+
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-rail]'); if(!b) return;
+  const r = document.getElementById(b.dataset.rail); r.scrollBy({left: r.clientWidth*.8*(+b.dataset.dir), behavior:'smooth'});
+});
+</script>
+</body>
+</html>
