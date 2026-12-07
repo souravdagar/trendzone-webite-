@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; frame-src https://www.instagram.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trend Zone Collection – Shoes & Sneakers in Meerut</title>
+<meta name="description" content="Trend Zone Collection, Meerut – sneakers, running shoes, sandals and kids shoes at the best prices. Stores in Kharkhauda and Shastri Nagar. Order on WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%23e0262b'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>T</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <section class="hero">
+    <div class="wrap heroGrid">
+      <div>
+        <span class="tag" id="heroTag"><i></i>Now open: 2nd branch in Shastri Nagar</span>
+        <h1>Step into style.<br><span>Best prices</span> in Meerut.</h1>
+        <p>Sneakers, runners, sandals and kids' shoes — fresh arrivals every week. Shop online, order on WhatsApp, or try in store at Kharkhauda &amp; Shastri Nagar.</p>
+        <div class="heroCta">
+          <a href="shop.html" class="btn red">Shop all shoes →</a>
+          <a href="#stores" class="btn line">Find a store</a>
+        </div>
+        <div class="stats">
+          <div><b>4.6K+</b><span>Instagram family</span></div>
+          <div><b>2</b><span>Stores in Meerut</span></div>
+          <div><b id="statProducts">10</b><span>Styles online</span></div>
+        </div>
+      </div>
+      <a class="heroArt" id="heroArt" href="product.html?id=black-runner">
+        <div class="stage bg0"><div class="shoe" id="heroShoe"></div></div>
+        <div class="heroBadge">Fresh arrivals<b>from ₹449</b></div>
+        <span class="heroPick btn white sm">Bestseller · ₹1,499 →</span>
+      </a>
+    </div>
+    <div class="wrap perksRow">
+      <div class="perkBox"><div class="ic">👟</div><div><b>Try in store</b><span>Reserve online, try before you buy</span></div></div>
+      <div class="perkBox"><div class="ic">🚚</div><div><b>Home delivery</b><span>Meerut 1–2 days · all India</span></div></div>
+      <div class="perkBox"><div class="ic">💬</div><div><b>Order on WhatsApp</b><span>Quick confirmation</span></div></div>
+      <div class="perkBox"><div class="ic">🏬</div><div><b>2 stores in Meerut</b><span>Kharkhauda &amp; Shastri Nagar</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec wrap">
+    <div class="secHead"><div><h2>Shop by category</h2><p>Something for everyone in the family.</p></div><a class="link" href="shop.html">View all</a></div>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section class="sec wrap">
+    <div class="secHead"><div><h2>Bestsellers</h2><p>What Meerut is wearing right now.</p></div>
+      <div class="railNav"><button data-rail="best" data-dir="-1" aria-label="Scroll left">←</button><button data-rail="best" data-dir="1" aria-label="Scroll right">→</button></div></div>
+    <div class="rail" id="best"></div>
+  </section>
+
+  <section class="sec reelsSec" id="reels">
+    <div class="wrap">
+      <div class="secHead"><div><span class="eyebrow"><span class="live"></span><span id="reelFresh">Latest reels</span></span><h2 style="margin-top:6px">Watch before you buy</h2><p>Real shoes, real stores — straight from our Instagram.</p></div>
+        <div style="display:flex;gap:10px;align-items:center"><a class="btn line sm" id="reelFollow" target="_blank" rel="noopener">Follow for new reels</a>
+        <div class="railNav"><button data-rail="reelRail" data-dir="-1" aria-label="Scroll left">←</button><button data-rail="reelRail" data-dir="1" aria-label="Scroll right">→</button></div></div></div>
+    </div>
+    <div class="reelRail" id="reelRail"></div>
+  </section>
+
+  <section class="sec wrap" id="offers">
+    <div class="banner">
+      <div>
+        <span class="eyebrow" style="color:var(--gold)">Now open</span>
+        <h2>Our new store in <span>Shastri Nagar</span></h2>
+        <p>L Block, Shastri Nagar, Meerut — fresh stock, more sizes, and the same friendly team. Come try on your next pair.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn red" id="snDir" target="_blank" rel="noopener">Get directions →</a><a class="btn white" href="shop.html?cat=sale">Shop the sale</a></div>
+      </div>
+      <div class="big" id="bigOff"></div>
+    </div>
+  </section>
+
+  <section class="sec wrap">
+    <div class="secHead"><div><h2>New arrivals</h2><p>Just landed in both stores.</p></div><a class="link" href="shop.html?sort=new">See all new</a></div>
+    <div class="grid" id="newGrid"></div>
+  </section>
+
+  <section class="sec wrap" id="about">
+    <div class="about">
+      <div class="about3d" aria-hidden="true">
+        <div class="scene">
+          <div class="floatShoe" id="aboutShoe"></div>
+          <div class="box"><div class="f front">TREND Z</div><div class="f back">TREND Z</div><div class="f right">MEERUT</div><div class="f left">SINCE DAY 1</div><div class="f top"></div><div class="f bottom"></div></div>
+          <div class="floor"></div>
+        </div>
+      </div>
+      <div class="aboutText">
+        <span class="eyebrow">About us</span>
+        <h2 id="aboutTitle"></h2>
+        <div id="aboutStory"></div>
+        <div class="miles" id="miles"></div>
+        <a class="btn dark" href="about.html" style="margin-top:20px">Read our full story →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="recentSec" hidden>
+    <div class="secHead"><div><h2>Recently viewed</h2></div></div>
+    <div class="rail" id="recent"></div>
+  </section>
+
+  <section class="sec wrap" id="stores">
+    <div class="secHead"><div><h2>Visit &amp; try in store</h2><p>Check what's in stock online, then reserve and try before you pay.</p></div></div>
+    <div class="storeGrid" id="storeGrid"></div>
+  </section>
+
+  <section class="sec wrap" id="insta">
+    <div class="igCard">
+      <div class="igTop">
+        <a class="igAvatar" target="_blank" rel="noopener" data-ig><span>T</span></a>
+        <div class="igInfo">
+          <div class="igRow"><b class="igHandle" id="igHandle"></b><a class="btn ig sm" target="_blank" rel="noopener" data-ig>Follow</a><a class="btn line sm" href="#" id="igMsg" target="_blank" rel="noopener">Message</a></div>
+          <div class="igStats"><span><b id="igReels"></b> reels shown here</span><span><b id="igFollowers"></b> followers</span><span><b>2</b> stores</span></div>
+          <div class="igBio"><b id="igName"></b><div id="igBio"></div><a data-ig target="_blank" rel="noopener" id="igLink"></a></div>
+        </div>
+      </div>
+      <div class="igHl" id="igHl"></div>
+      <div class="igGrid" id="igGrid"></div>
+      <a class="igMore" data-ig target="_blank" rel="noopener">View full profile on Instagram →</a>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/shoes.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/ux.js"></script>
+<script src="assets/js/page-index.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; frame-src https://www.instagram.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product – Trend Zone Collection</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%23e0262b'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>T</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="wrap" id="page">
+  <nav class="crumbs" id="crumbs"></nav>
+
+  <div class="pdp">
+    <div class="gallery">
+      <div class="thumbs" id="thumbs"></div>
+      <div class="mainImg">
+        <div class="tags" id="tags"></div>
+        <button class="heart" id="fav" data-keep="1" aria-label="Save to wishlist">♡</button>
+        <div class="stage bg0" id="stage"><div class="shoe" id="shoe"></div></div>
+        <span class="viewLabel" id="viewLabel"></span>
+        <button class="zoomBtn" id="zoomBtn" aria-label="Zoom in">🔍</button>
+        <div class="gDots" id="gDots"></div>
+        <div class="arrows"><button id="prev" aria-label="Previous image">←</button><button id="next" aria-label="Next image">→</button></div>
+      </div>
+    </div>
+
+    <div class="info">
+      <span class="eyebrow" id="eyebrow"></span>
+      <h1 id="name"></h1>
+      <div class="rating" id="ratingLine"></div>
+      <p class="lead" id="desc"></p>
+
+      <div class="priceRow"><b id="price"></b><s id="mrp"></s><em id="offPct"></em></div>
+      <div class="tax">Inclusive of all taxes</div>
+      <div class="urgent" id="urgent" hidden></div>
+
+      <div class="offers">
+        <div id="offerFree"></div>
+        <div>👟 <span><b>Try before you buy:</b> reserve online and try it at either store</span></div>
+      </div>
+
+      <div class="block"><div class="label"><span>Colour: <span class="muted" id="colorName"></span></span></div><div class="swatches" id="swatches"></div></div>
+
+      <div class="block">
+        <div class="label"><span>Select size <span class="muted" id="sizeHint"></span></span><button id="sgBtn">Size guide</button></div>
+        <div class="sizes" id="sizes"></div>
+      </div>
+
+      <div class="block">
+        <div class="label"><span>Available at our stores</span><span class="muted" style="font-size:12.5px" id="storeFor"></span></div>
+        <div class="stores" id="stores"></div>
+      </div>
+
+      <div class="block">
+        <div class="label"><span>Delivery or pickup</span><span class="muted" style="font-size:12.5px" id="shipSum"></span></div>
+        <div class="ship" id="ship"></div>
+        <div class="shipInfo" id="shipInfo"></div>
+      </div>
+
+      <div class="buy">
+        <div class="qty"><button id="minus" aria-label="Decrease quantity">−</button><span id="qty">1</span><button id="plus" aria-label="Increase quantity">+</button></div>
+        <button class="btn dark" id="addCart">Add to cart</button>
+        <button class="btn wa" id="buyWa"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Buy now on WhatsApp</button>
+      </div>
+
+      <div class="perks">
+        <div class="perk">💬<b>Order on WhatsApp</b>Quick confirmation from the store</div>
+        <div class="perk">🏬<b>2 stores in Meerut</b>Kharkhauda &amp; Shastri Nagar</div>
+        <div class="perk">🚚<b>Home delivery</b>Meerut 1–2 days · all India 4–7 days</div>
+      </div>
+
+      <div class="acc">
+        <details open><summary>Product details</summary><div class="body"><ul id="details"></ul></div></details>
+        <details id="sizeguide"><summary>Size guide</summary><div class="body" id="sizeTable"></div></details>
+        <details><summary>Care instructions</summary><div class="body">Wipe with a damp cloth and mild soap. Air dry away from direct sun. Don't machine wash.</div></details>
+        <details><summary>Size not right?</summary><div class="body">Message us on WhatsApp or visit either store with your bill or WhatsApp order message, and we'll help you find the right fit.</div></details>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec"><div class="secHead"><div><h2>Why you'll love it</h2></div></div><div class="highlights" id="highlights"></div></section>
+
+  <section class="sec"><div class="secHead"><div><h2>How to style it</h2><p>Easy outfit ideas for this pair.</p></div></div><div class="styleTips" id="styleTips"></div></section>
+
+  <section class="sec" id="reviews">
+    <div class="secHead"><div><h2>Customer reviews</h2><p id="revSub"></p></div>
+      <button class="btn line sm" id="writeBtn">✍️ Write a review</button></div>
+    <form class="rform" id="rform">
+      <b>How do you like your pair?</b>
+      <div class="starpick" id="starpick"></div>
+      <input id="rName" placeholder="Your name" required maxlength="40">
+      <textarea id="rText" rows="3" placeholder="Comfort, fit, quality — tell us everything" required maxlength="500"></textarea>
+      <button class="btn wa" type="submit">Send review on WhatsApp</button>
+      <p class="note">Your review is sent to the shop on WhatsApp and added to this page after checking.</p>
+    </form>
+    <div class="reviews" id="revWrap"></div>
+  </section>
+
+  <section class="sec">
+    <div class="secHead"><div><h2>You may also like</h2><p id="likeSub"></p></div>
+      <div class="railNav"><button data-dir="-1" aria-label="Scroll left">←</button><button data-dir="1" aria-label="Scroll right">→</button></div></div>
+    <div class="rail" id="rail"></div>
+  </section>
+
+  <section class="sec">
+    <div class="secHead"><div><h2>Complete the look</h2><p>Pair it up — save 10% on the second pair.</p></div></div>
+    <div class="look" id="look"></div>
+  </section>
+</main>
+
+<div class="sticky" id="sticky">
+  <div class="t"><b id="sPrice"></b><small id="sInfo"></small></div>
+  <button class="btn dark" id="sAdd">Add to cart</button>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/shoes.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/ux.js"></script>
+<script src="assets/js/page-product.js"></script>
+</body>
+</html>
