@@ -12,7 +12,7 @@ main{min-height:60vh}
 [hidden]{display:none!important}
 
 /* header */
-.strip{background:var(--ink);color:var(--inv);text-align:center;font-size:12.5px;padding:7px 12px}
+.strip{background:#111;color:#fff;text-align:center;font-size:12.5px;padding:7px 12px}
 .strip b{color:var(--gold)}
 .hdr{position:sticky;top:0;z-index:40;background:var(--hdr);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
 .nav{height:66px;display:flex;align-items:center;justify-content:space-between;gap:20px}
@@ -349,8 +349,9 @@ section.sec{margin-top:80px}
 .reel{scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.05);display:flex;flex-direction:column}
 .reelMedia{position:relative;height:540px;background:#111;overflow:hidden}
 .reelMedia video{width:100%;height:100%;object-fit:cover;display:block}
-.reelMedia iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .4s;background:var(--card)}
+.reelMedia iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .4s;background:#fff}
 .reel.ready iframe{opacity:1}
+.reel.ready .reelPoster{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
 .reelPoster{position:absolute;inset:0;display:grid;place-items:center}
 .reelPoster .shoe{width:90%;transform:rotate(-12deg)}
 .reelPoster .loading{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;background:rgba(255,255,255,.85);padding:6px 12px;border-radius:99px;color:var(--soft)}
@@ -678,3 +679,44 @@ html,body,.pcard,.hdr,.store,.shipOpt,.summary,.citem{transition:background-colo
 
 .secTitle{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.8px;margin-bottom:18px}
 .mPhoto span{font-size:34px}
+
+
+/* ===== product card v2: colours + sizes on the card ===== */
+.qvBtn{position:absolute;z-index:3;left:auto;right:10px;top:56px;transform:none;opacity:1;width:38px;height:38px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:16px;background:var(--card);box-shadow:0 3px 12px rgba(0,0,0,.08)}
+.pcard:hover .qvBtn,.qvBtn:focus{transform:none}
+@media (hover:none){.qvBtn{top:56px;right:10px;padding:0;font-size:15px}}
+.cline{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;min-height:16px}
+.clbl{font-weight:700;color:var(--ink)}
+.cname{color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cname.ok{color:var(--green);font-weight:700}
+.crate{margin-left:auto;color:var(--soft)}
+.pcard .dots{margin-top:6px;gap:7px;flex-wrap:wrap}
+.cdot{position:relative;width:22px;height:22px;border-radius:50%;padding:0;background:var(--c);border:2px solid var(--card);box-shadow:0 0 0 1.5px #c9c9c9;transition:.15s}
+.cdot.on{box-shadow:0 0 0 2px var(--red)}
+.cdot:hover{transform:scale(1.12)}
+[data-theme=dark] .cdot{box-shadow:0 0 0 1.5px #6b6b70}
+[data-theme=dark] .cdot.on{box-shadow:0 0 0 2px var(--red)}
+.csizes{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.csz{min-width:32px;height:30px;padding:0 6px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);font-size:12.5px;font-weight:600;transition:.15s}
+.csz:hover{border-color:var(--ink)}
+.csz.on{background:var(--ink);color:var(--inv);border-color:var(--ink)}
+.csz:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.cadd{margin-top:10px;width:100%;height:40px;border-radius:11px;background:#fff1f1;color:var(--red);font-weight:700;font-size:13.5px;transition:.15s}
+.cadd.ready,.cadd:hover{background:var(--red);color:#fff}
+[data-theme=dark] .cadd{background:rgba(224,38,43,.15)}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.mysize{display:none}
+@media(max-width:640px){
+  .csz{min-width:28px;height:28px;font-size:12px;padding:0 4px}
+  .cdot{width:20px;height:20px}
+  .cadd{height:38px;font-size:12.5px}
+  .pcard .pr em{display:block;width:100%}
+  /* product gallery: keep thumbnails inside the screen */
+  .thumbs{overflow-x:auto;scrollbar-width:none;gap:8px}
+  .thumbs::-webkit-scrollbar{display:none}
+  .thumb{width:60px;flex-shrink:0}
+  .gallery{min-width:0}
+  .pdp>*{min-width:0}
+}
+html,body{overflow-x:clip}

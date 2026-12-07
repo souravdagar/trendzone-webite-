@@ -62,35 +62,59 @@ function toast(html){
 function productCard(p){
   const on = Wish.has(p.id);
   const my = (typeof mySizeFor==='function') ? mySizeFor(p) : null;
-  const myOk = my && p.colors.some((c,ci)=>STORES.some(s=>stockOf(p.id,ci,my,s.k)>0));
+  const avail = (ci,sz) => STORES.some(s=>stockOf(p.id,ci,sz,s.k)>0);
+  const pre = my && avail(0,my) ? my : '';
   const rv = (typeof REVIEWS!=='undefined' ? REVIEWS : []).filter(r=>r.product===p.id);
   const avg = rv.length ? (rv.reduce((a,r)=>a+r.rating,0)/rv.length).toFixed(1) : null;
-  return `<article class="pcard" data-pid="${p.id}">
+  return `<article class="pcard" data-pid="${p.id}" data-ci="0" data-size="${esc(pre)}">
     <a href="${productUrl(p)}" class="img" aria-label="${esc(p.name)}">
       <div class="stage ${bgFor(p)}"><div class="shoe">${shoe(p,0)}</div></div>
       ${p.tag ? `<span class="pill ${p.tag==='Sale'?'red':p.tag==='New'?'dark':''}">${p.tag}</span>` : ''}
     </a>
     <button class="heart ${on?'on':''}" data-wish="${p.id}" aria-label="Save to wishlist">${on?'♥':'♡'}</button>
-    <button class="qvBtn" data-qv="${p.id}" aria-label="Quick view ${esc(p.name)}">👁 Quick view</button>
+    <button class="qvBtn" data-qv="${p.id}" aria-label="Quick view ${esc(p.name)}" title="Quick view">👁</button>
     <div class="b">
       <a href="${productUrl(p)}" class="bl">
         <small>${catName(p.cat)} · ${p.sub}</small>
         <h4>${esc(p.name)}</h4>
         <div class="pr"><b>${inr(p.price)}</b><s>${inr(p.mrp)}</s><em>${off(p)}% off</em></div>
       </a>
-      <div class="dots">${p.colors.map((c,ci)=>`<button class="cdot ${ci?'':'on'}" data-cc="${p.id}|${ci}" style="background:${(c.o||c).body||(c.o||c).strap}" title="${esc(c.name)}" aria-label="Show ${esc(c.name)}"></button>`).join('')}<span>${p.colors.length} colour${p.colors.length>1?'s':''}${avg?` · ★ ${avg}`:''}</span></div>
-      ${my ? `<div class="mysize ${myOk?'ok':''}">${myOk?`✓ Your size ${esc(my)} available`:`Size ${esc(my)}: ask us`}</div>` : ''}
+      <div class="cline"><span class="clbl">Colour</span><span class="cname">${esc(p.colors[0].name)}</span>${avg?`<span class="crate">★ ${avg}</span>`:''}</div>
+      <div class="dots">${p.colors.map((c,ci)=>`<button class="cdot ${ci?'':'on'}" data-cc="${p.id}|${ci}" style="--c:${(c.o||c).body||(c.o||c).strap}" title="${esc(c.name)}" aria-label="Colour ${esc(c.name)}"></button>`).join('')}</div>
+      <div class="cline"><span class="clbl">Size</span>${pre?`<span class="cname ok">your size ${esc(pre)} ✓</span>`:''}</div>
+      <div class="csizes">${p.sizes.map(sz=>`<button class="csz ${String(sz)===pre?'on':''}" data-cs="${sz}" ${avail(0,sz)?'':'disabled'} aria-label="Size ${sz}">${sz}</button>`).join('')}</div>
+      <button class="cadd" data-cadd="${p.id}">${pre?`Add to cart · ${esc(pre)}`:'Select size & add'}</button>
     </div>
   </article>`;
 }
-/* colour dots on cards swap the picture */
+/* card: colour dots swap the picture */
 document.addEventListener('click', e=>{
   const d = e.target.closest('[data-cc]'); if(!d) return;
   e.preventDefault();
   const [pid, ci] = d.dataset.cc.split('|'), p = byId(pid), card = d.closest('.pcard');
+  card.dataset.ci = ci;
   card.querySelector('.img .shoe').innerHTML = shoe(p, +ci);
+  card.querySelector('.cname').textContent = p.colors[+ci].name;
   card.querySelectorAll('a[href^="product.html"]').forEach(a=>a.href = productUrl(p, +ci || ''));
   card.querySelectorAll('.cdot').forEach(x=>x.classList.toggle('on', x===d));
+  card.querySelectorAll('.csz').forEach(b=>{ const ok = STORES.some(s=>stockOf(pid,+ci,b.dataset.cs,s.k)>0); b.disabled = !ok; if(!ok && b.classList.contains('on')){ b.classList.remove('on'); card.dataset.size=''; } });
+  updateCardBtn(card);
+});
+/* card: pick a size, add to cart */
+function updateCardBtn(card){ const s = card.dataset.size; card.querySelector('.cadd').textContent = s ? `Add to cart · ${s}` : 'Select size & add'; card.querySelector('.cadd').classList.toggle('ready', !!s); }
+document.addEventListener('click', e=>{
+  const sz = e.target.closest('.csz'); if(sz && !sz.disabled){
+    const card = sz.closest('.pcard'); card.dataset.size = sz.dataset.cs;
+    card.querySelectorAll('.csz').forEach(b=>b.classList.toggle('on', b===sz));
+    if(typeof saveMySize==='function') saveMySize(byId(card.dataset.pid), sz.dataset.cs);
+    updateCardBtn(card); return;
+  }
+  const add = e.target.closest('[data-cadd]'); if(!add) return;
+  const card = add.closest('.pcard'), p = byId(card.dataset.pid), ci = +card.dataset.ci||0, size = card.dataset.size;
+  if(!size){ toast('Please select a size'); card.querySelector('.csizes').classList.add('shake'); setTimeout(()=>card.querySelector('.csizes').classList.remove('shake'),500); return; }
+  Cart.add(p.id, ci, size, 1);
+  if(typeof flyToCart==='function') flyToCart(card.querySelector('.img .shoe'));
+  if(typeof addedSheet==='function') setTimeout(()=>addedSheet(p, ci, size, 1), 550); else toast('Added to cart ✓ <a href="cart.html">View cart</a>');
 });
 /* missing photos fall back quietly */
 document.addEventListener('error', e=>{ const t=e.target; if(t && t.tagName==='IMG' && t.hasAttribute('data-fallback')) t.remove(); }, true);

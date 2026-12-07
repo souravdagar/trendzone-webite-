@@ -6,7 +6,7 @@ const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: r
 
 /* ---------- dark mode ---------- */
 const Theme = {
-  get(){ return store.get('tz_theme', (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'); },
+  get(){ return store.get('tz_theme', 'light') === 'dark' ? 'dark' : 'light'; },   // light unless the customer taps 🌙
   apply(t){ document.documentElement.dataset.theme = t; const b=$('#themeBtn'); if(b){ b.textContent = t==='dark'?'☀️':'🌙'; b.setAttribute('aria-label', t==='dark'?'Switch to light mode':'Switch to dark mode'); } },
   toggle(){ const t = this.get()==='dark' ? 'light' : 'dark'; store.set('tz_theme', t); this.apply(t); }
 };
