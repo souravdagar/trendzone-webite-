@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; frame-src https://www.instagram.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shop – Trend Zone Collection</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%23e0262b'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>T</text></svg>">
@@ -39,9 +41,9 @@
           <option value="low">Price: low to high</option>
           <option value="high">Price: high to low</option>
           <option value="off">Biggest discount</option>
-          <option value="rating">Top rated</option>
         </select>
       </div>
+      <div class="searchNote" id="note" hidden></div>
       <div class="grid" id="grid"></div>
     </div>
   </div>
@@ -52,79 +54,7 @@
 <script src="assets/js/data.js"></script>
 <script src="assets/js/shoes.js"></script>
 <script src="assets/js/common.js"></script>
-<script>
-const F = {
-  cat:  qs('cat') || 'all',
-  store: (qs('store')||'').split(',').filter(Boolean),
-  max:  +(qs('max')||2500),
-  sort: qs('sort') || 'pop',
-  q:    (qs('q')||'').trim()
-};
-renderChrome(F.cat==='all' ? '' : F.cat);
-
-const CAT_OPTS = [{k:'all',name:'All shoes'}, ...CATEGORIES, {k:'sale',name:'Sale'}];
-const inStoreAt = (p, sk) => p.colors.some((c,ci)=>p.sizes.some(z=>stockOf(p.id,ci,z,sk)>0));
-const matchCat = (p, k) => k==='all' || (k==='sale' ? off(p)>=38 : p.cat===k);
-
-function apply(){
-  const q = F.q.toLowerCase();
-  let list = PRODUCTS.filter(p =>
-    matchCat(p, F.cat) &&
-    p.price <= F.max &&
-    F.store.every(sk => inStoreAt(p, sk)) &&
-    (!q || [p.name,p.sub,catName(p.cat),...p.colors.map(c=>c.name)].join(' ').toLowerCase().includes(q))
-  );
-  const s = F.sort, idx = p => PRODUCTS.indexOf(p);
-  list.sort((a,b)=> s==='low'?a.price-b.price : s==='high'?b.price-a.price : s==='off'?off(b)-off(a)
-      : s==='rating'?b.rating-a.rating : s==='new'?((b.tag==='New')-(a.tag==='New')) || idx(a)-idx(b) : idx(a)-idx(b));
-
-  $('#grid').innerHTML = list.length ? list.map(productCard).join('')
-    : `<div class="empty"><div class="big">👟</div><h3 style="color:var(--ink);margin:8px 0">No shoes match these filters</h3><p>Try removing a filter, or <a href="https://wa.me/${SITE.whatsapp}" style="text-decoration:underline" target="_blank" rel="noopener">ask us on WhatsApp</a> — we may have it in store.</p></div>`;
-  $('#count').textContent = `${list.length} product${list.length===1?'':'s'}`;
-
-  // heading
-  const cn = CAT_OPTS.find(c=>c.k===F.cat).name;
-  $('#title').textContent = F.q ? `Results for "${F.q}"` : (F.cat==='all' ? 'All shoes' : F.cat==='sale' ? 'Sale' : cn);
-  $('#subtitle').textContent = F.cat==='sale' ? 'Big savings — up to 40% off.' : (CATEGORIES.find(c=>c.k===F.cat)||{blurb:'Fresh styles from both our Meerut stores.'}).blurb;
-  document.title = $('#title').textContent + ' – Trend Zone Collection';
-  $('#crumbs').innerHTML = `<a href="index.html">Home</a> › ${F.cat==='all'&&!F.q ? '<b>Shop</b>' : `<a href="shop.html">Shop</a> › <b>${esc($('#title').textContent)}</b>`}`;
-
-  // filter UI
-  $('#fCat').innerHTML = CAT_OPTS.map(c=>`<label class="opt"><input type="radio" name="cat" value="${c.k}" ${F.cat===c.k?'checked':''}>${c.name}<span class="n">${PRODUCTS.filter(p=>matchCat(p,c.k)).length}</span></label>`).join('');
-  $('#fStore').innerHTML = STORES.map(s=>`<label class="opt"><input type="checkbox" value="${s.k}" ${F.store.includes(s.k)?'checked':''}>${s.short}<span class="n">${PRODUCTS.filter(p=>inStoreAt(p,s.k)).length}</span></label>`).join('');
-  $('#fPrice').value = F.max; $('#priceVal').textContent = 'up to ' + inr(F.max);
-  $('#sort').value = F.sort;
-
-  const chips = [];
-  if(F.q) chips.push(['q', `"${esc(F.q)}"`]);
-  F.store.forEach(sk=>chips.push(['store:'+sk, 'In stock: '+STORES.find(s=>s.k===sk).short]));
-  if(F.max<2500) chips.push(['max', 'Under '+inr(F.max)]);
-  $('#active').innerHTML = chips.map(([k,l])=>`<button class="chip on" data-rm="${k}">${l}<span class="x">✕</span></button>`).join('');
-
-  // keep URL in sync (shareable links)
-  const u = new URLSearchParams();
-  if(F.cat!=='all') u.set('cat',F.cat); if(F.store.length) u.set('store',F.store.join(','));
-  if(F.max<2500) u.set('max',F.max); if(F.sort!=='pop') u.set('sort',F.sort); if(F.q) u.set('q',F.q);
-  history.replaceState(null,'', 'shop.html' + (u.toString()?'?'+u:''));
-}
-
-$('#filters').addEventListener('change', e=>{
-  const t = e.target;
-  if(t.name==='cat') F.cat = t.value;
-  if(t.type==='checkbox') F.store = $$('#fStore input:checked').map(i=>i.value);
-  apply();
-});
-$('#fPrice').addEventListener('input', e=>{ F.max = +e.target.value; apply(); });
-$('#sort').addEventListener('change', e=>{ F.sort = e.target.value; apply(); });
-$('#reset').onclick = ()=>{ Object.assign(F,{cat:'all',store:[],max:2500,q:''}); const si=$('.search input'); if(si) si.value=''; apply(); };
-$('#filterBtn').onclick = ()=> $('#filters').classList.toggle('open');
-$('#active').addEventListener('click', e=>{
-  const b = e.target.closest('[data-rm]'); if(!b) return; const k = b.dataset.rm;
-  if(k==='q'){ F.q=''; const si=$('.search input'); if(si) si.value=''; }
-  else if(k==='max') F.max=2500; else F.store = F.store.filter(s=>'store:'+s!==k);
-  apply();
-});
-apply();
-</script>
+<script src="assets/js/ux.js"></script>
+<script src="assets/js/page-shop.js"></script>
 </body>
 </html>
