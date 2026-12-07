@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trend Zone Collection – Shoes & Sneakers in Meerut</title>
+<meta name="description" content="Trend Zone Collection, Meerut – sneakers, running shoes, sandals and kids shoes at the best prices. Stores in Kharkhauda and Shastri Nagar. Order on WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%23e0262b'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>T</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <section class="hero">
+    <div class="wrap heroGrid">
+      <div>
+        <span class="tag"><i></i>Now open: 2nd branch in Shastri Nagar</span>
+        <h1>Step into style.<br><span>Best prices</span> in Meerut.</h1>
+        <p>Sneakers, runners, sandals and kids' shoes — fresh arrivals every week. Shop online, order on WhatsApp, or try in store at Kharkhauda &amp; Shastri Nagar.</p>
+        <div class="heroCta">
+          <a href="shop.html" class="btn red">Shop all shoes →</a>
+          <a href="#stores" class="btn line">Find a store</a>
+        </div>
+        <div class="stats">
+          <div><b>4.6K+</b><span>Instagram family</span></div>
+          <div><b>2</b><span>Stores in Meerut</span></div>
+          <div><b id="statProducts">10</b><span>Styles online</span></div>
+        </div>
+      </div>
+      <a class="heroArt" id="heroArt" href="product.html?id=black-runner">
+        <div class="stage bg0"><div class="shoe" id="heroShoe"></div></div>
+        <div class="heroBadge">Fresh arrivals<b>from ₹449</b></div>
+        <span class="heroPick btn white sm">Bestseller · ₹1,499 →</span>
+      </a>
+    </div>
+    <div class="wrap perksRow">
+      <div class="perkBox"><div class="ic">✅</div><div><b>Quality checked</b><span>Every pair inspected</span></div></div>
+      <div class="perkBox"><div class="ic">💸</div><div><b>Best price</b><span>Same online &amp; in store</span></div></div>
+      <div class="perkBox"><div class="ic">💬</div><div><b>Order on WhatsApp</b><span>Quick confirmation</span></div></div>
+      <div class="perkBox"><div class="ic">🔁</div><div><b>7-day exchange</b><span>At either store</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec wrap">
+    <div class="secHead"><div><h2>Shop by category</h2><p>Something for everyone in the family.</p></div><a class="link" href="shop.html">View all</a></div>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section class="sec wrap">
+    <div class="secHead"><div><h2>Bestsellers</h2><p>What Meerut is wearing right now.</p></div>
+      <div class="railNav"><button data-rail="best" data-dir="-1" aria-label="Scroll left">←</button><button data-rail="best" data-dir="1" aria-label="Scroll right">→</button></div></div>
+    <div class="rail" id="best"></div>
+  </section>
+
+  <section class="sec wrap" id="offers">
+    <div class="banner">
+      <div>
+        <span class="eyebrow" style="color:var(--gold)">Grand opening</span>
+        <h2>Opening offer at <span>Shastri Nagar</span></h2>
+        <p>Big discounts on sneakers and sandals. Mention "WEBSITE" on WhatsApp or show this page at the counter.</p>
+        <a class="btn red" href="shop.html?cat=sale">Shop the sale →</a>
+      </div>
+      <div class="big">40%<small>OFF up to</small></div>
+    </div>
+  </section>
+
+  <section class="sec wrap">
+    <div class="secHead"><div><h2>New arrivals</h2><p>Just landed in both stores.</p></div><a class="link" href="shop.html?sort=new">See all new</a></div>
+    <div class="grid" id="newGrid"></div>
+  </section>
+
+  <section class="sec wrap" id="recentSec" hidden>
+    <div class="secHead"><div><h2>Recently viewed</h2></div></div>
+    <div class="rail" id="recent"></div>
+  </section>
+
+  <section class="sec wrap" id="stores">
+    <div class="secHead"><div><h2>Visit &amp; try in store</h2><p>Check what's in stock online, then reserve and try before you pay.</p></div></div>
+    <div class="storeGrid" id="storeGrid"></div>
+  </section>
+
+  <section class="sec wrap">
+    <div class="insta">
+      <div><h3>Follow @trendzonecollection2025</h3><p>New drops, store videos and offers — every day on Instagram.</p></div>
+      <a class="btn white" target="_blank" rel="noopener" id="instaBtn">Follow on Instagram →</a>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/shoes.js"></script>
+<script src="assets/js/common.js"></script>
+<script>
+renderChrome('home');
+$('#heroShoe').innerHTML = shoe(byId('black-runner'), 0);
+$('#statProducts').textContent = PRODUCTS.length;
+$('#instaBtn').href = SITE.instagram;
+
+// categories – first product of each category as the picture
+$('#cats').innerHTML = CATEGORIES.map((c,i)=>{
+  const p = PRODUCTS.find(x=>x.cat===c.k);
+  return `<a class="cat" href="shop.html?cat=${c.k}"><div class="stage ${BGS[i%4]}"><div class="shoe">${shoe(p,0)}</div></div>
+    <div class="lbl"><div><b>${c.name}</b><small>${c.blurb}</small></div><span>→</span></div></a>`;
+}).join('');
+
+$('#best').innerHTML = PRODUCTS.filter(p=>p.tag==='Bestseller'||p.tag==='Sale').map(productCard).join('');
+$('#newGrid').innerHTML = PRODUCTS.filter(p=>p.tag==='New').slice(0,4).map(productCard).join('');
+
+const rec = Recent.list();
+if(rec.length){ $('#recentSec').hidden=false; $('#recent').innerHTML = rec.map(id=>productCard(byId(id))).join(''); }
+
+$('#storeGrid').innerHTML = STORES.map(s=>{
+  const inStock = PRODUCTS.filter(p=>p.colors.some((c,ci)=>p.sizes.some(z=>stockOf(p.id,ci,z,s.k)>0))).length;
+  return `<div class="storeCard">
+    <span class="eyebrow">${s.k==='sn'?'New · 2nd branch':'Main store'}</span>
+    <h3>${s.name.replace(' store','')}</h3>
+    <ul><li>📍 ${s.addr}</li><li>🕙 ${s.hours} <span style="font-size:11px">(demo timings)</span></li><li>📞 ${SITE.phone}</li><li>👟 ${inStock} styles in stock now</li></ul>
+    <div class="acts"><a class="btn dark sm" href="shop.html?store=${s.k}">See what's in stock</a><a class="btn line sm" href="${s.map}" target="_blank" rel="noopener">Directions</a><a class="btn line sm" href="tel:${SITE.phone.replace(/\s/g,'')}">Call</a></div>
+  </div>`;
+}).join('');
+
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-rail]'); if(!b) return;
+  const r = document.getElementById(b.dataset.rail); r.scrollBy({left: r.clientWidth*.8*(+b.dataset.dir), behavior:'smooth'});
+});
+</script>
+</body>
+</html>
